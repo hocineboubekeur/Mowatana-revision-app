@@ -1,257 +1,374 @@
+/**
+ * منصة المراجعة الأكاديمية: الوطنية والمواطنة
+ * ملف الجافاسكريبت الشامل (script.js)
+ * يتضمن: تفاعلات البطاقات، محرك البحث، لعبة المطابقة المُحدثة، ومحاكي الأزمات.
+ */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     /* ==========================================================================
-       Module 1: Concept Flashcards (index.html)
+       1. محرك البحث الذكي (مخصص لصفحة index.html)
        ========================================================================== */
-    const flashcardsContainer = document.getElementById('flashcards-container');
-    if (flashcardsContainer) {
-        const vocab = [
-            { term: "الوطنية (Patriotism)", def: "الانتماء العاطفي للوطن والتعلق برموزه، وتتجلى في الاستعداد للدفاع عنه وتفضيل مصالحه." },
-            { term: "المواطنة (Citizenship)", def: "علاقة قانونية تمنح الفرد حقوقاً مدنية وسياسية واجتماعية مقابل واجبات والتزامات تجاه الدولة." },
-            { term: "الكونية (Cosmopolitanism)", def: "الانتماء للإنسانية جمعاء قبل الانتماء لدولة معينة، وتعتبر تحدياً رئيسياً للتربية في عصر العولمة." },
-            { term: "المنهج الخفي", def: "القيم والاتجاهات التي تُنقل للطلاب بطرق غير مباشرة في المدرسة كنمط علاقة المعلم بالتلميذ وتنظيم الفضاء." },
-            { term: "المواطنة الناقدة", def: "مستوى متقدم من المواطنة يمتلك فيه الفرد مهارات تحليلية لنقد المؤسسات بهدف تطويرها من الداخل." },
-            { term: "الاغتراب الوطني", def: "الشعور بعدم الانتماء للوطن والنفور من مؤسساته، ويتخذ أشكالاً عاطفية ومعرفية وسلوكية ومكانية." }
-        ];
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        const categorySections = document.querySelectorAll('.category-section');
+        const noResultsMsg = document.getElementById('noResults');
 
-        vocab.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'flashcard';
-            card.innerHTML = `
-                <div class="flashcard-inner">
-                    <div class="flashcard-front">${item.term}</div>
-                    <div class="flashcard-back">${item.def}</div>
-                </div>
-            `;
-            card.addEventListener('click', () => {
-                card.classList.toggle('flipped');
+        searchInput.addEventListener('keyup', function() {
+            const query = this.value.toLowerCase().trim();
+            let anyCardVisibleOverall = false;
+
+            categorySections.forEach(section => {
+                const cardsInSection = section.querySelectorAll('.concept-card');
+                let anyCardVisibleInSection = false;
+
+                cardsInSection.forEach(card => {
+                    const cardText = card.textContent.toLowerCase();
+                    if (cardText.includes(query)) {
+                        card.style.display = 'flex';
+                        anyCardVisibleInSection = true;
+                        anyCardVisibleOverall = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // إخفاء القسم بالكامل إذا لم تكن هناك أي بطاقة مطابقة داخله
+                section.style.display = anyCardVisibleInSection ? 'block' : 'none';
             });
-            flashcardsContainer.appendChild(card);
+
+            // إظهار رسالة "لا توجد نتائج"
+            if (noResultsMsg) {
+                noResultsMsg.style.display = anyCardVisibleOverall ? 'none' : 'block';
+            }
         });
     }
 
     /* ==========================================================================
-       Module 2: Context Matcher (simulator.html)
+       2. تفاعل بطاقات الذاكرة (Flashcards) (في صفحة simulator.html و index.html)
        ========================================================================== */
-    const matcherContainer = document.getElementById('matcher-container');
-    if (matcherContainer) {
+    const flashcards = document.querySelectorAll('.flashcard');
+    flashcards.forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+        });
+    });
+
+    /* ==========================================================================
+       3. لعبة المطابقة: السياقات والأمثلة (مخصصة لصفحة simulator.html)
+       (تم إصلاح الخلل: الإجابة الخاطئة تظهر بلون مختلف وتُلغى بشكل صحيح)
+       ========================================================================== */
+    const matcherLeftCol = document.getElementById('matcher-left');
+    const matcherRightCol = document.getElementById('matcher-right');
+    const resetMatcherBtn = document.getElementById('reset-matcher');
+
+    if (matcherLeftCol && matcherRightCol) {
+        // بيانات اللعبة (12 حالة تطبيقية)
         const matcherData = [
-            { id: "au", context: "السياق الأسترالي", desc: "المواطن الناقد: التفكير المستقل، احترام الاختلاف، وامتلاك مهارات تحليلية لتطوير المؤسسات من الداخل." },
-            { id: "cn", context: "السياق الصيني", desc: "المواطن المتناغم: احترام السلطة، الانضباط الاجتماعي، والتوفيق بين القيم التقليدية والولاء الوطني." },
-            { id: "ar", context: "السياق العربي/الجزائري", desc: "النموذج التوفيقي: يجمع بين البعد القيمي الإسلامي، والانتماء القومي الأمازيغي، ومبادئ الديمقراطية المعاصرة." }
+            { id: "1", left: "مشاركة الأسرة في جني الزيتون أو تنظيف الحي (التويزة)", right: "التنشئة الأسرية الضمنية (النمذجة السلوكية)" },
+            { id: "2", left: "رفع العلم وإنشاد قسماً يومياً بالمدارس الجزائرية", right: "المنهج الخفي (الطقوس لترسيخ هيبة الدولة)" },
+            { id: "3", left: "النوادي العلمية والانتخابات الطلابية في الجامعة", right: "التدريب الديمقراطي والمواطنة الناقدة" },
+            { id: "4", left: "التضامن الرقمي والقوافل أثناء حرائق غابات تيزي وزو", right: "التعبئة الرقمية والتماسك المجتمعي" },
+            { id: "5", left: "انغلاق الشباب في مجموعات تتبادل نفس الآراء السلبية عبر فيسبوك", right: "غرف الصدى (Echo Chambers) والاستقطاب" },
+            { id: "6", left: "التفاف الشعب الجزائري حول أسرته إبان الثورة التحريرية", right: "التعبئة العامة وتجاوز التنظيمات الرسمية" },
+            { id: "7", left: "استخدام الصين لتطبيقات التتبع الصحي بانضباط شعبي", right: "نموذج المواطن المتناغم والثقة المؤسسية" },
+            { id: "8", left: "تواصل القيادة الأوكرانية يومياً عبر وسائل التواصل الاجتماعي", right: "إدارة السردية الاستباقية في الحروب الحديثة" },
+            { id: "9", left: "هجرة الأطباء والمهندسين (نزيف الأدمغة)", right: "الاغتراب المكاني وغياب البيئة الحاضنة" },
+            { id: "10", left: "التهرب الضريبي وتوسع اقتصاد الظل والموازي", right: "الاغتراب الاقتصادي (تمرد على العقد الاجتماعي)" },
+            { id: "11", left: "عزوف الشباب عن المشاركة في الانتخابات المحلية", right: "سياسة الكراسي (Attentisme) وغياب الثقة" },
+            { id: "12", left: "إطلاق أسماء الشهداء على الثانويات والمرافق العامة", right: "التنشئة الصريحة وتخليد الذاكرة الجمعية" }
         ];
 
-        let selectedContext = null;
-        let selectedDesc = null;
-        let matchesFound = 0;
+        let selectedLeft = null;
+        let selectedRight = null;
+        let isMatching = false; // متغير لمنع النقر العشوائي أثناء تقييم الإجابة
 
-        const contextsCol = document.getElementById('contexts-col');
-        const definitionsCol = document.getElementById('definitions-col');
-        const resetBtn = document.getElementById('reset-matcher');
-
-        function shuffle(array) {
-            return array.sort(() => Math.random() - 0.5);
+        // دالة لخلط المصفوفة عشوائياً
+        function shuffleArray(array) {
+            return [...array].sort(() => Math.random() - 0.5);
         }
 
+        // دالة تهيئة اللعبة ورسم البطاقات
         function initMatcher() {
-            contextsCol.innerHTML = '';
-            definitionsCol.innerHTML = '';
-            selectedContext = null;
-            selectedDesc = null;
-            matchesFound = 0;
+            matcherLeftCol.innerHTML = '';
+            matcherRightCol.innerHTML = '';
+            
+            selectedLeft = null;
+            selectedRight = null;
+            isMatching = false;
 
-            const shuffledContexts = shuffle([...matcherData]);
-            const shuffledDescs = shuffle([...matcherData]);
+            const shuffledLeft = shuffleArray(matcherData);
+            const shuffledRight = shuffleArray(matcherData);
 
-            shuffledContexts.forEach(item => {
+            shuffledLeft.forEach(item => {
                 const div = document.createElement('div');
-                div.className = 'match-item context-item';
-                div.textContent = item.context;
+                div.className = 'match-item item-left';
+                div.textContent = item.left;
                 div.dataset.id = item.id;
-                div.addEventListener('click', () => handleMatchSelection(div, 'context'));
-                contextsCol.appendChild(div);
+                div.addEventListener('click', () => handleMatchSelect(div, 'left'));
+                matcherLeftCol.appendChild(div);
             });
 
-            shuffledDescs.forEach(item => {
+            shuffledRight.forEach(item => {
                 const div = document.createElement('div');
-                div.className = 'match-item desc-item';
-                div.textContent = item.desc;
+                div.className = 'match-item item-right';
+                div.textContent = item.right;
                 div.dataset.id = item.id;
-                div.addEventListener('click', () => handleMatchSelection(div, 'desc'));
-                definitionsCol.appendChild(div);
+                div.addEventListener('click', () => handleMatchSelect(div, 'right'));
+                matcherRightCol.appendChild(div);
             });
         }
 
-        function handleMatchSelection(el, type) {
-            if (el.classList.contains('correct')) return;
+        // دالة معالجة اختيار البطاقات
+        function handleMatchSelect(element, side) {
+            // منع النقر إذا كانت اللعبة قيد التقييم أو إذا كانت البطاقة قد حُلت مسبقاً
+            if (isMatching || element.classList.contains('correct')) return;
 
-            if (type === 'context') {
-                document.querySelectorAll('.context-item').forEach(i => i.classList.remove('selected'));
-                el.classList.add('selected');
-                selectedContext = el;
+            if (side === 'left') {
+                if (selectedLeft) selectedLeft.classList.remove('selected');
+                element.classList.add('selected');
+                selectedLeft = element;
             } else {
-                document.querySelectorAll('.desc-item').forEach(i => i.classList.remove('selected'));
-                el.classList.add('selected');
-                selectedDesc = el;
+                if (selectedRight) selectedRight.classList.remove('selected');
+                element.classList.add('selected');
+                selectedRight = element;
             }
 
-            if (selectedContext && selectedDesc) checkMatch();
-        }
+            // إذا تم اختيار بطاقة من كلا الجانبين
+            if (selectedLeft && selectedRight) {
+                isMatching = true; // قفل اللوحة مؤقتاً
 
-        function checkMatch() {
-            const ctx = selectedContext;
-            const desc = selectedDesc;
+                if (selectedLeft.dataset.id === selectedRight.dataset.id) {
+                    // إجابة صحيحة: تطبيق اللون الأخضر
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                    
+                    selectedLeft.classList.add('correct');
+                    selectedRight.classList.add('correct');
+                    
+                    // تصفير المتغيرات وفتح اللوحة فوراً
+                    selectedLeft = null;
+                    selectedRight = null;
+                    isMatching = false;
+                } else {
+                    // إجابة خاطئة: تطبيق اللون الأزرق/المائل للأخضر (دون استخدام الأحمر)
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
 
-            if (ctx.dataset.id === desc.dataset.id) {
-                // Correct Match
-                ctx.className = 'match-item context-item correct';
-                desc.className = 'match-item desc-item correct';
-                matchesFound++;
-            } else {
-                // Incorrect Match (Uses Teal/Blue NO RED)
-                ctx.classList.add('incorrect');
-                desc.classList.add('incorrect');
-                setTimeout(() => {
-                    ctx.classList.remove('incorrect', 'selected');
-                    desc.classList.remove('incorrect', 'selected');
-                }, 1000);
+                    selectedLeft.classList.add('incorrect');
+                    selectedRight.classList.add('incorrect');
+
+                    // إزالة التأثير الخاطئ بعد 1 ثانية وتفريغ الاختيارات
+                    setTimeout(() => {
+                        selectedLeft.classList.remove('incorrect');
+                        selectedRight.classList.remove('incorrect');
+                        
+                        selectedLeft = null;
+                        selectedRight = null;
+                        isMatching = false; // فتح اللوحة من جديد
+                    }, 1000);
+                }
             }
-            selectedContext = null;
-            selectedDesc = null;
         }
 
-        resetBtn.addEventListener('click', initMatcher);
-        initMatcher();
+        if (resetMatcherBtn) {
+            resetMatcherBtn.addEventListener('click', initMatcher);
+        }
+        
+        initMatcher(); // تشغيل اللعبة عند تحميل الصفحة
     }
 
     /* ==========================================================================
-       Module 3: Real-Life Mobilization Simulator (simulator.html)
+       4. محاكي الأزمات والتحليل (Quiz) (مخصص لصفحة simulator.html)
        ========================================================================== */
-    const simulatorContainer = document.getElementById('simulator-container');
-    if (simulatorContainer) {
-        const scenarios = [
+    const quizOptionsContainer = document.getElementById('quiz-options-container');
+    
+    if (quizOptionsContainer) {
+        let currentQuizIndex = 0;
+        let quizAnswered = false;
+
+        const qCounter = document.getElementById('quiz-counter');
+        const qText = document.getElementById('quiz-q-text');
+        const qFeedback = document.getElementById('quiz-feedback');
+        const qNextBtn = document.getElementById('quiz-next-btn');
+
+        // بيانات الاختبار التفاعلي (10 أسئلة متقدمة)
+        const quizData = [
             {
-                title: "التجربة الأولى: ثورة التحرير الجزائرية (1954-1962)",
-                desc: "واجهت الجزائر استعماراً استيطانياً يمتلك تفوقاً عسكرياً هائلاً، مما استدعى تعبئة شاملة لضمان صمود الجبهة الداخلية.",
-                question: "بناءً على دروس التعبئة العامة، ما هو العنصر الاستراتيجي الأبرز الذي حقق صمود الجبهة الداخلية؟",
+                q: "ما هو الفارق الجوهري بين (الوطنية) و (المواطنة) من الناحية الأكاديمية؟",
                 options: [
-                    "الاعتماد الحصري على التمويل الخارجي وتجنب إشراك المدنيين.",
-                    "تجاوز التنظيمات الرسمية لتشمل الأسرة الجزائرية كعنصر أساسي للدعم والصمود أمام الإبادة الجماعية.",
-                    "تبني مفاهيم المواطنة الكونية لتسهيل المفاوضات الدولية."
+                    "الوطنية تركز على الانتماء العاطفي والوجداني، بينما المواطنة هي علاقة قانونية وسياسية وحقوقية.",
+                    "لا يوجد فرق، كلاهما مصطلحان مترادفان تماماً في العلوم السياسية.",
+                    "المواطنة تخص المجتمعات القديمة، والوطنية ظهرت في العصر الرقمي فقط."
                 ],
-                correctIndex: 1,
-                feedbackCorrect: "تحليل دقيق! تجاوزت التعبئة في الثورة الجزائرية الإطارات التقليدية؛ فصارت الأسرة الجزائرية (بنسائها وشيوخها وأطفالها) النواة الصلبة التي قادت المجهود المدني وتحملت التضحيات بقناعة مطلقة بالعدالة.",
-                feedbackIncorrect: "تحليل غير موفق. الثورة لم تعتمد حصرياً على الخارج ولم تتبن الكونية، بل ارتكزت بقوة على التعبئة الشعبية الداخلية للأسرة الجزائرية رغم وحشية الاستعمار."
+                c: 0,
+                f: "صحيح. الوطنية (Patriotism) تعكس التعلق الوجداني، في حين أن المواطنة (Citizenship) تتطلب إطاراً قانونياً ومؤسساتياً يحدد الحقوق والواجبات."
             },
             {
-                title: "التجربة الثانية: الصين وجائحة كورونا (2020-2022)",
-                desc: "في مواجهة أزمة صحية خانقة كادت أن تعصف بالاقتصاد، أدارت الصين التعبئة العامة بأسلوب مختلف.",
-                question: "حسب النظريات الأكاديمية للمواطنة، ما هي العوامل التي أسست لنجاح التعبئة الصينية؟",
+                q: "كيف يساهم (المنهج الخفي) في المدرسة في بناء الصورة الذهنية عن الوطن؟",
                 options: [
-                    "اللامركزية المطلقة وترك المبادرة للجمعيات المستقلة.",
-                    "ثقة المواطنين العالية في مؤسسات الدولة، والانضباط الشعبي المدعوم بتكنولوجيا تحليل البيانات والتتبع.",
-                    "التركيز على المواطنة الناقدة التي سمحت للجمهور بنقد القرارات الصحية علناً لتقويمها."
+                    "عبر تدريس مواد التاريخ والجغرافيا بطريقة مباشرة وحفظ التواريخ.",
+                    "عبر تقليل الأنشطة اللاصفية والتركيز على الاختبارات الكتابية فقط.",
+                    "من خلال الممارسات غير المباشرة كالفضاء المدرسي، الطقوس (كرفع العلم)، والعلاقة بين المعلم والتلميذ."
                 ],
-                correctIndex: 1,
-                feedbackCorrect: "إجابة صحيحة. يمثل الانضباط الشعبي وثقة المواطن في القيادة المركزية جوهر 'المواطن المتناغم' في الصين، مدعوماً ببنية تكنولوجية قوية لتسهيل التعبئة.",
-                feedbackIncorrect: "خاطئ. النموذج الصيني في التعبئة لم يعتمد على اللامركزية أو المواطنة الناقدة، بل ارتكز على القيادة المركزية الصارمة والانضباط المجتمعي الشديد."
+                c: 2,
+                f: "ممتاز. المنهج الخفي (Hidden Curriculum) يُعنى بالقيم والاتجاهات التي تُنقل للطالب يومياً بطريقة غير صريحة وتؤثر في لاوعيه."
             },
             {
-                title: "التجربة الثالثة: أوكرانيا والحرب مع روسيا (2022-الحاضر)",
-                desc: "تتعرض الجبهة الداخلية لضغط هائل ليس فقط عسكرياً، بل عبر حرب معلومات تستهدف تفكيك الهوية الوطنية.",
-                question: "ما هي الاستراتيجية الإعلامية والسياسية الأبرز التي ضمنت تماسك الجبهة الداخلية؟",
+                q: "ماذا يُقصد بمفهوم (المواطنة الناقدة) كهدف أسمى للمرحلة الجامعية؟",
                 options: [
-                    "الإدارة الاستباقية للسردية والتواصل المستمر للقيادة السياسية لتوحيد الهوية لمواجهة التهديد الخارجي.",
-                    "تطبيق الانعزال التام عن الإعلام الرقمي لمنع تفشي الأخبار الكاذبة.",
-                    "تحجيم دور العمل التطوعي المدني لصالح الجيش النظامي حصراً."
+                    "تذمر الطالب السلبي من كل السياسات الحكومية.",
+                    "امتلاك الطالب لمهارات تحليلية لتفكيك الخطاب ونقد المؤسسات بهدف تطويرها من الداخل.",
+                    "الانقياد الأعمى والولاء التلقائي للمؤسسات دون أي نقاش."
                 ],
-                correctIndex: 0,
-                feedbackCorrect: "ممتاز. التواصل المستمر للرئيس وتوظيف الإعلام الرقمي لاستباق السرديات شكّل محركاً حاسماً لتوحيد الهوية وتحفيز التطوع المدني لدعم المجهود الحربي.",
-                feedbackIncorrect: "تحليل خاطئ. في العصر الرقمي، الانعزال غير ممكن. القيادة الأوكرانية اعتمدت بشدة على التواصل الرقمي الاستباقي وتعبئة المتطوعين المدنيين."
+                c: 1,
+                f: "إجابة دقيقة. المواطنة الناقدة (Critical Citizenship) تنقل الطالب من التلقي السلبي إلى المشاركة الإيجابية البناءة في إصلاح مجتمعه."
+            },
+            {
+                q: "ما هي أبرز مخاطر (غرف الصدى) في الفضاء الرقمي على الجبهة الداخلية؟",
+                options: [
+                    "تزيد من التنوع الفكري والثقافي وتسهل الحوار بين فئات المجتمع.",
+                    "تقضي على الأخبار الكاذبة تماماً برفع مستوى الكفاءة الإعلامية.",
+                    "تعزل الأفراد في بيئات تؤكد قناعاتهم السابقة فقط، مما يعزز الاستقطاب الأيديولوجي ويرفض الرأي الآخر."
+                ],
+                c: 2,
+                f: "صحيح. غرف الصدى (Echo Chambers) تمنع التفكير النقدي وتخلق حالة من الانقسام المجتمعي بسبب الانغلاق على نفس الآراء."
+            },
+            {
+                q: "وفقاً للتحليل الأكاديمي، ما هو (الاغتراب السلوكي)؟",
+                options: [
+                    "العزوف عن المشاركة في الحياة العامة، كـ (سياسة الكراسي الشاغرة) في الانتخابات والتهرب الضريبي.",
+                    "الاعتقاد الذهني بأن مؤسسات الدولة فاسدة ومتخلفة.",
+                    "الرغبة الدائمة في الهجرة والسفر إلى الخارج."
+                ],
+                c: 0,
+                f: "إجابة صحيحة. الاغتراب السلوكي يتجلى في أفعال وممارسات ملموسة كالانسحاب من الفضاء العام والتمرد على العقد الاجتماعي."
+            },
+            {
+                q: "لماذا تُعتبر التعبئة العامة في الثورة التحريرية الجزائرية (1954-1962) نموذجاً استثنائياً؟",
+                options: [
+                    "لأنها اعتمدت حصرياً على الدعم والتمويل الخارجي فقط.",
+                    "لأنها تجاوزت التنظيمات الرسمية وجعلت من (الأسرة الجزائرية) بكامل أفرادها النواة الصلبة لتحمل التضحيات.",
+                    "لأنها تبنت النموذج الليبرالي الذي يركز على الحقوق الفردية أثناء الحرب."
+                ],
+                c: 1,
+                f: "دقيق. الجبهة الداخلية في الجزائر صمدت بفضل التعبئة المجتمعية الشاملة، حيث تحولت الأسرة بأكملها إلى منظومة متكاملة للمقاومة والإمداد."
+            },
+            {
+                q: "يعتبر (النموذج الجمهوري) في التربية على المواطنة مختلفاً عن الليبرالي لأنه يركز بشكل أساسي على:",
+                options: [
+                    "الفعالية المجتمعية، الفضيلة المدنية، والالتزام بالصالح العام قبل المصالح الخاصة.",
+                    "الحقوق المدنية للفرد وحريته المطلقة فوق كل اعتبار مجتمعي.",
+                    "إلغاء مفهوم الدولة القومية لصالح الانفتاح التام على العولمة."
+                ],
+                c: 0,
+                f: "صحيح. النموذج الجمهوري (أو الجماعاتي) يركز بقوة على التماسك الاجتماعي وأداء الواجبات كخدمة المجتمع كأساس للمواطنة."
+            },
+            {
+                q: "كيف ينعكس (النموذج التوفيقي Syncretic) على المواطن في السياق الجزائري والعربي؟",
+                options: [
+                    "يرفض المعاصرة كلياً ويتمسك فقط بالتقاليد بعيداً عن التطور.",
+                    "يطبق النموذج الغربي بحذافيره ويتخلى عن الخصوصية الثقافية.",
+                    "يدمج بين البعد القيمي (الإسلامي/القومي) والبعد المعاصر (دولة القانون ومبادئ حقوق الإنسان)."
+                ],
+                c: 2,
+                f: "ممتاز. يعكس هذا النموذج خصوصية المجتمع الجزائري الذي يزاوج بين الأصالة (الهوية والقيم) والمعاصرة (الآليات الديمقراطية الحديثة)."
+            },
+            {
+                q: "من معايير التعبئة الناجحة للأزمات وجود (سردية مقنعة). ماذا يعني ذلك إجرائياً؟",
+                options: [
+                    "استخدام القوة العسكرية والترهيب لإجبار المواطنين على الانضباط الصارم.",
+                    "بناء قصة وطنية تواصلية وصادقة، تلهم المجتمع للتوحد طوعياً خلف القيادة لمواجهة التهديد.",
+                    "الاعتماد على إخفاء الحقائق والتعتيم الإعلامي بحجة منع الهلع."
+                ],
+                c: 1,
+                f: "صحيح. السردية المقنعة والشفافة توفر (الشرعية الأخلاقية) التي تدفع المواطنين للانضباط التطوعي (كفترة جائحة كورونا أو الأزمات الأمنية)."
+            },
+            {
+                q: "ما هو الهدف من تطبيق استراتيجية (المشاريع المجتمعية - Service Learning) في الجامعة؟",
+                options: [
+                    "تحويل الجامعة إلى مؤسسة ربحية تقدم خدمات استشارية مدفوعة الأجر.",
+                    "تخفيف العبء الأكاديمي عن الطلبة عبر الرحلات السياحية.",
+                    "دمج العمل التطوعي الميداني في متطلبات المادة لربط المعرفة الأكاديمية بخدمة قضايا المجتمع المحلي."
+                ],
+                c: 2,
+                f: "إجابة موفقة. المشاريع المجتمعية تقوي الانتماء وتكسر حاجز الاغتراب، حيث يصبح الطالب شريكاً فعلياً في تقديم حلول لمحيطه."
             }
         ];
 
-        let currentScenario = 0;
-        let isAnswered = false;
-
-        const titleEl = document.getElementById('sim-title');
-        const descEl = document.getElementById('sim-desc');
-        const questionEl = document.getElementById('sim-question');
-        const optionsContainer = document.getElementById('sim-options');
-        const feedbackEl = document.getElementById('sim-feedback');
-        const nextBtn = document.getElementById('sim-next-btn');
-
-        function loadScenario(index) {
-            isAnswered = false;
-            const sc = scenarios[index];
-            titleEl.textContent = sc.title;
-            descEl.textContent = sc.desc;
-            questionEl.textContent = sc.question;
+        // دالة تهيئة السؤال
+        function loadQuiz() {
+            quizAnswered = false;
+            qFeedback.style.display = 'none';
+            qNextBtn.style.display = 'none';
+            quizOptionsContainer.innerHTML = '';
             
-            optionsContainer.innerHTML = '';
-            feedbackEl.className = 'sim-feedback hidden';
-            nextBtn.classList.add('hidden');
+            const q = quizData[currentQuizIndex];
+            qCounter.textContent = `السؤال ${currentQuizIndex + 1} من ${quizData.length}`;
+            qText.textContent = q.q;
 
-            sc.options.forEach((optText, i) => {
-                const li = document.createElement('li');
-                li.className = 'sim-option';
-                li.textContent = optText;
-                li.addEventListener('click', () => handleSimAnswer(i, li, sc));
-                optionsContainer.appendChild(li);
+            q.options.forEach((optText, index) => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option';
+                btn.textContent = optText;
+                btn.addEventListener('click', () => handleQuizAnswer(index, btn, q));
+                quizOptionsContainer.appendChild(btn);
             });
         }
 
-        function handleSimAnswer(selectedIndex, clickedLi, sc) {
-            if (isAnswered) return;
-            isAnswered = true;
+        // دالة معالجة اختيار الإجابة
+        function handleQuizAnswer(selectedIndex, clickedBtn, q) {
+            if (quizAnswered) return;
+            quizAnswered = true;
 
-            // Disable all options
-            Array.from(optionsContainer.children).forEach(li => {
-                li.style.pointerEvents = 'none';
-                li.style.opacity = '0.7';
-            });
-            clickedLi.style.opacity = '1';
+            const allOptions = quizOptionsContainer.querySelectorAll('.quiz-option');
+            
+            // تعطيل جميع الأزرار بعد الاختيار
+            allOptions.forEach(opt => opt.classList.add('disabled'));
+            clickedBtn.style.opacity = '1';
 
-            if (selectedIndex === sc.correctIndex) {
-                clickedLi.style.backgroundColor = 'var(--color-light-green)';
-                clickedLi.style.borderColor = 'var(--color-primary-green)';
-                
-                feedbackEl.textContent = sc.feedbackCorrect;
-                feedbackEl.className = 'sim-feedback correct';
+            if (selectedIndex === q.c) {
+                // إجابة صحيحة (تطبيق اللون الأخضر)
+                clickedBtn.style.backgroundColor = 'var(--color-light-green)';
+                clickedBtn.style.borderColor = 'var(--color-primary-green)';
+                qFeedback.textContent = q.f;
+                qFeedback.className = 'quiz-feedback correct';
             } else {
-                // Incorrect logic using Teal/Blue (Strictly NO RED)
-                clickedLi.style.backgroundColor = 'var(--color-light-teal)';
-                clickedLi.style.borderColor = 'var(--color-dark-teal)';
-                clickedLi.style.color = 'var(--color-dark-teal)';
+                // إجابة خاطئة (تطبيق اللون الأزرق المائل للأخضر، دون الأحمر)
+                clickedBtn.style.backgroundColor = 'var(--color-light-teal)';
+                clickedBtn.style.borderColor = 'var(--color-dark-teal)';
+                clickedBtn.style.color = 'var(--color-dark-teal)';
+                qFeedback.textContent = "إجابة غير دقيقة. " + q.f;
+                qFeedback.className = 'quiz-feedback incorrect';
                 
-                feedbackEl.textContent = sc.feedbackIncorrect;
-                feedbackEl.className = 'sim-feedback incorrect';
-                
-                // Highlight the correct one
-                const correctLi = optionsContainer.children[sc.correctIndex];
-                correctLi.style.backgroundColor = 'var(--color-light-green)';
-                correctLi.style.borderColor = 'var(--color-primary-green)';
-                correctLi.style.opacity = '1';
+                // إبراز الإجابة الصحيحة باللون الأخضر
+                allOptions[q.c].style.backgroundColor = 'var(--color-light-green)';
+                allOptions[q.c].style.borderColor = 'var(--color-primary-green)';
+                allOptions[q.c].style.opacity = '1';
             }
 
-            nextBtn.classList.remove('hidden');
-            if (currentScenario === scenarios.length - 1) {
-                nextBtn.textContent = "إعادة المحاكاة من البداية";
+            // إظهار زر "السؤال التالي"
+            qNextBtn.style.display = 'inline-block';
+            if (currentQuizIndex === quizData.length - 1) {
+                qNextBtn.textContent = "إنهاء الاختبار وإعادة المحاكاة";
             } else {
-                nextBtn.textContent = "السيناريو التالي";
+                qNextBtn.innerHTML = "السؤال التالي &#8592;";
             }
         }
 
-        nextBtn.addEventListener('click', () => {
-            if (currentScenario < scenarios.length - 1) {
-                currentScenario++;
-            } else {
-                currentScenario = 0;
-            }
-            loadScenario(currentScenario);
-        });
+        // حدث النقر على زر الانتقال للسؤال التالي
+        if (qNextBtn) {
+            qNextBtn.addEventListener('click', () => {
+                if (currentQuizIndex < quizData.length - 1) {
+                    currentQuizIndex++;
+                } else {
+                    currentQuizIndex = 0; // إعادة الاختبار من البداية
+                }
+                loadQuiz();
+            });
+        }
 
-        // Initialize Simulator
-        loadScenario(currentScenario);
+        loadQuiz(); // تشغيل الاختبار عند تحميل الصفحة
     }
+
 });
