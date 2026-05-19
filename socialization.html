@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوطنية والمواطنة | التطبيقات العملية في السياق الجزائري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           Strict Color Palette (Green, Teal, Blue, White) - NO RED OR ORANGE
+           ========================================================================== */
+        :root {
+            --color-white: #ffffff;
+            --color-bg-light: #f4f9f9;
+            
+            --color-primary-green: #27ae60;
+            --color-dark-green: #1e8449;
+            --color-light-green: #e8f8f5;
+            
+            --color-primary-teal: #16a085;
+            --color-dark-teal: #117a65;
+            --color-light-teal: #d1f2eb;
+            
+            --color-primary-blue: #2980b9;
+            --color-dark-blue: #2c3e50;
+            --color-light-blue: #ebf5fb;
+
+            --text-main: #2c3e50;
+            --text-muted: #5d6d7e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--color-dark-blue);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+
+        .logo span {
+            color: var(--color-primary-green);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--color-white);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--color-primary-teal);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            background-color: var(--color-white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--color-primary-green);
+        }
+        
+        .page-header h1 {
+            color: var(--color-dark-blue);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Institution Sections --- */
+        .institution-section {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-right: 6px solid var(--color-primary-teal);
+        }
+
+        .institution-section:nth-child(even) {
+            border-right: none;
+            border-left: 6px solid var(--color-primary-blue);
+        }
+
+        .section-title {
+            color: var(--color-dark-blue);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 16px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-light-teal);
+        }
+
+        /* --- Examples Grid --- */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .example-card {
+            background-color: var(--color-bg-light);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--color-light-blue);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(22, 160, 133, 0.15);
+            border-color: var(--color-primary-teal);
+        }
+
+        .example-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--color-primary-green);
+        }
+
+        /* Color classes for borders */
+        .border-green::before { background-color: var(--color-primary-green); }
+        .border-blue::before { background-color: var(--color-primary-blue); }
+        .border-teal::before { background-color: var(--color-primary-teal); }
+        .border-dark-green::before { background-color: var(--color-dark-green); }
+        .border-dark-blue::before { background-color: var(--color-dark-blue); }
+        .border-dark-teal::before { background-color: var(--color-dark-teal); } /* Used for alienation instead of red */
+
+        .example-card h4 {
+            color: var(--color-dark-blue);
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .example-card p {
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+        
+        .example-tag {
+            display: inline-table;
+            background-color: var(--color-light-teal);
+            color: var(--color-dark-teal);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">الوطنية <span>والمواطنة</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">القاموس والمفاهيم</a></li>
+                    <li><a href="theories.html">المدارس النظرية</a></li>
+                    <li><a href="socialization.html" class="active">أمثلة واقعية</a></li>
+                    <li><a href="simulator.html">المحاكي التفاعلي</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="page-header">
+            <h1>دليل التطبيقات والأمثلة في السياق الجزائري</h1>
+            <p>لإسقاط النظريات الأكاديمية على الواقع، نستعرض في هذه الصفحة <strong>30 مثالاً واقعياً</strong> موزعاً على كافة فصول المقرر (المفاهيم، التنشئة، الإعلام، التعبئة، الاغتراب، والبيداغوجيا الجامعية) من عمق المجتمع الجزائري.</p>
+        </div>
+
+        <!-- ==========================================
+             Section 1: Concepts & Theories (Chap 1-2)
+             ========================================== -->
+        <section class="institution-section">
+            <h2 class="section-title">1. المفاهيم الفلسفية والنظريات (المحاضرات 1 و 2)</h2>
+            <p class="section-desc">تطبيقات لمفاهيم المواطنة، الوطنية، الكونية، والنماذج الفكرية للمواطن الصالح في الواقع الجزائري.</p>
+            
+            <div class="examples-grid">
+                <div class="example-card border-green">
+                    <span class="example-tag">الوطنية (الانتماء العاطفي)</span>
+                    <h4>الاحتفالات الشعبية بانتصارات المنتخب</h4>
+                    <p>خروج العائلات الجزائرية عفوياً في كل الولايات للاحتفال بانتصارات المنتخب الوطني لكرة القدم، وهو تجسيد خالص للانتماء الوجداني والعاطفي (Patriotism) الذي يوحد مختلف أطياف المجتمع.</p>
+                </div>
+                
+                <div class="example-card border-green">
+                    <span class="example-tag">المواطنة (العلاقة القانونية)</span>
+                    <h4>المشاركة في الانتخابات واستخراج الوثائق</h4>
+                    <p>ممارسة المواطن الجزائري لحقه في التصويت في الانتخابات (البلدية أو الرئاسية)، وتوجهه للبلدية لاستخراج وثائقه باستخدام "الرقم الوطني الموحد"، مما يجسد الرابطة القانونية والسياسية مع الدولة.</p>
+                </div>
+                
+                <div class="example-card border-green">
+                    <span class="example-tag">النموذج الجماعاتي / الجمهوري</span>
+                    <h4>نشاط الجمعيات الخيرية (كافل اليتيم)</h4>
+                    <p>انخراط الشباب الجزائري في جمعيات تطوعية كـ "ناس الخير" أو "كافل اليتيم" يعكس فلسفة النموذج الجماعاتي الذي يفضل الفضيلة المدنية والعمل للصالح العام على الفردية المطلقة.</p>
+                </div>
+                
+                <div class="example-card border-green">
+                    <span class="example-tag">المواطن التوفيقي (السياق الجزائري)</span>
+                    <h4>الجمع بين الأصالة والمعاصرة</h4>
+                    <p>تجسد الدستور الجزائري للنموذج التوفيقي بإقراره للإسلام ديناً للدولة، والأمازيغية والعربية كلغتين وطنيتين ورسميتين، مع الالتزام بمبادئ حقوق الإنسان، لتشكيل هوية متناغمة تقبل التعدد.</p>
+                </div>
+                
+                <div class="example-card border-green">
+                    <span class="example-tag">الكونية (Cosmopolitanism)</span>
+                    <h4>التضامن الطلابي مع القضايا الإنسانية</h4>
+                    <p>هبة الطلبة والمجتمع الجزائري لجمع التبرعات وتنظيم الوقفات التضامنية مع القضايا العادلة (كالقضية الفلسطينية)، ما يعكس انتماءً للقيم الإنسانية والكونية يتجاوز الحدود الجغرافية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Section 2: Early Socialization (Chap 3-4)
+             ========================================== -->
+        <section class="institution-section">
+            <h2 class="section-title">2. الأسرة والمدرسة: التنشئة والصورة الذهنية (المحاضرات 3 و 4)</h2>
+            <p class="section-desc">آليات التنشئة الأسرية والمدرسية عبر المناهج الصريحة والخفية لبناء الهوية الوطنية.</p>
+            
+            <div class="examples-grid">
+                <div class="example-card border-blue">
+                    <span class="example-tag">التنشئة الأسرية الضمنية (النمذجة)</span>
+                    <h4>ظاهرة "التويزة" التضامنية</h4>
+                    <p>رؤية الطفل لوالديه يشاركان الجيران في بناء مسكن أو جني الزيتون (التويزة) في القرى الجزائرية، يغرس فيه سلوكيات التضامن والمواطنة الفاعلة دون تلقين لفظي مباشر.</p>
+                </div>
+                
+                <div class="example-card border-blue">
+                    <span class="example-tag">التنشئة الأسرية الصريحة</span>
+                    <h4>نقل الذاكرة الشفوية للثورة</h4>
+                    <p>قيام الأجداد بسرد قصص الكفاح وتضحيات الشهداء في جبال الأوراس وجرجرة للأحفاد، وهو استثمار عاطفي متعمد لربط الجيل الجديد بتاريخه.</p>
+                </div>
+                
+                <div class="example-card border-blue">
+                    <span class="example-tag">المدرسة: المنهج الخفي</span>
+                    <h4>رفع العلم وإنشاد "قسماً" يومياً</h4>
+                    <p>الوقوف الصباحي الإلزامي لتلاميذ المدارس لرفع العلم الوطني وإنشاد النشيد الرسمي. هذا الروتين اليومي يرسخ احترام هيبة الدولة والانضباط في اللاوعي.</p>
+                </div>
+                
+                <div class="example-card border-blue">
+                    <span class="example-tag">المدرسة: المنهج الصريح</span>
+                    <h4>تدريس "بيان أول نوفمبر"</h4>
+                    <p>تخصيص وحدات كاملة في مادة التاريخ لدراسة محتوى ومبادئ بيان أول نوفمبر 1954، لتوحيد الرواية الرسمية للدولة الجزائرية وبناء الذاكرة الجماعية للتلميذ.</p>
+                </div>
+                
+                <div class="example-card border-blue">
+                    <span class="example-tag">أنشطة مدرسية لاصفية</span>
+                    <h4>إحياء يوم العلم (16 أفريل)</h4>
+                    <p>تنظيم المؤسسات التربوية لمسرحيات ومعارض تجسد شخصية العلامة عبد الحميد بن باديس، لترسيخ الارتباط الوثيق بين طلب المعرفة والدفاع عن مقومات الهوية الوطنية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Section 3: University & Pedagogy (Chap 5, 10, 11)
+             ========================================== -->
+        <section class="institution-section">
+            <h2 class="section-title">3. الجامعة، الاستراتيجيات البيداغوجية، والمواطنة الناقدة (المحاضرات 5، 10، 11)</h2>
+            <p class="section-desc">دور الجامعة ومؤسسات النخبة في تجاوز الولاء التلقائي إلى بناء مثقف ناقد وتقديم حلول للمجتمع المحلي برؤية عالمية.</p>
+            
+            <div class="examples-grid">
+                <div class="example-card border-teal">
+                    <span class="example-tag">المواطنة الناقدة وتوطين المعرفة</span>
+                    <h4>أبحاث لخدمة الاقتصاد المحلي</h4>
+                    <p>قيام طلبة المدرسة العليا للرياضيات ببرمجة خوارزميات لتحسين شبكات توزيع المياه في الجنوب الجزائري، مما يحول المعرفة النظرية إلى أداة لخدمة الوطن ونقد واقعه بنّاءً.</p>
+                </div>
+                
+                <div class="example-card border-teal">
+                    <span class="example-tag">مشاريع مجتمعية (Service Learning)</span>
+                    <h4>حملات التبرع بالدم داخل الحرم الجامعي</h4>
+                    <p>تنسيق النوادي الطلابية مع المستشفيات لتنظيم حملات تبرع ضخمة وربطها بالأنشطة الأكاديمية، كآلية تدريس مبتكرة لغرس قيم التضامن العملي.</p>
+                </div>
+                
+                <div class="example-card border-teal">
+                    <span class="example-tag">محاكاة (Simulations) وتدريب ديمقراطي</span>
+                    <h4>الانتخابات النزيهة للنوادي العلمية</h4>
+                    <p>تنظيم الطلبة لانتخابات دورية لاختيار رؤساء نوادي الذكاء الاصطناعي أو الروبوتيك، وهو محاكاة وتدريب صارم على تقبل النتائج واحترام الاختلاف والتسيير الديمقراطي.</p>
+                </div>
+                
+                <div class="example-card border-teal">
+                    <span class="example-tag">البعد المحلي-العالمي (Glocal)</span>
+                    <h4>دراسة الانتقال الطاقوي لشركة سوناطراك</h4>
+                    <p>تحليل الطلبة في مذكرات تخرجهم للتحولات الطاقوية العالمية (التغير المناخي) وإسقاطها على استراتيجيات الجزائر وشركة سوناطراك نحو الطاقات المتجددة.</p>
+                </div>
+                
+                <div class="example-card border-teal">
+                    <span class="example-tag">المثقف الناقد البناء (النقاش الأكاديمي)</span>
+                    <h4>مناظرات حول المؤسسات الناشئة</h4>
+                    <p>عقد ندوات جامعية ينتقد فيها الطلبة بيروقراطية الاستثمار بشفافية وعقلانية (بعيداً عن التذمر السلبي)، ويطرحون حلولاً لتفعيل بيئة الشركات الناشئة (Start-ups) في الجزائر.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Section 4: Media & Digital Space (Chap 6)
+             ========================================== -->
+        <section class="institution-section">
+            <h2 class="section-title">4. الإعلام والفضاء الرقمي كصانع للصورة (المحاضرة 6)</h2>
+            <p class="section-desc">تحولات الفضاء الرقمي بين تعزيز الهوية الوطنية ومخاطر تفتت الخطاب وحملات التضليل.</p>
+            
+            <div class="examples-grid">
+                <div class="example-card border-dark-green">
+                    <span class="example-tag">غرف الصدى (Echo Chambers)</span>
+                    <h4>الاستقطاب الحاد في الشبكات الاجتماعية</h4>
+                    <p>ظاهرة انغلاق فئات من الشباب في مجموعات (فيسبوك) ذات توجه رياضي أو سياسي متعصب، حيث يتم تداول وجهة نظر واحدة فقط وإقصاء المخالف، مما يهدد السلم المجتمعي.</p>
+                </div>
+                
+                <div class="example-card border-dark-green">
+                    <span class="example-tag">التعبئة الرقمية</span>
+                    <h4>الهبة التضامنية أثناء حرائق الغابات</h4>
+                    <p>الاستخدام الفعال لمنصات "إنستغرام" و"فيسبوك" لتنظيم قوافل الإغاثة من جميع ولايات الجزائر الـ 58 نحو مناطق تيزي وزو وبجاية، في تجلٍّ استثنائي للتلاحم الرقمي الإيجابي.</p>
+                </div>
+                
+                <div class="example-card border-dark-green">
+                    <span class="example-tag">الكفاءة الإعلامية الرقمية</span>
+                    <h4>منصات مكافحة الأخبار الكاذبة بالجزائر</h4>
+                    <p>ظهور مبادرات وصفحات جزائرية متخصصة في الـ (Fact-Checking) لتكذيب الإشاعات والصور المفبركة التي تنتشر أوقات الأزمات لمحاولة ضرب استقرار الجبهة الداخلية.</p>
+                </div>
+                
+                <div class="example-card border-dark-green">
+                    <span class="example-tag">الدبلوماسية الرقمية (الدفاع الثقافي)</span>
+                    <h4>الترويج للتراث اللامادي الجزائري</h4>
+                    <p>تجنيد الشباب الجزائري العفوي في منصات مثل "تيك توك" للدفاع عن الهوية الثقافية (كالزليج، الكاراكو، والكسكس) للرد على محاولات السطو الثقافي الخارجي.</p>
+                </div>
+                
+                <div class="example-card border-dark-green">
+                    <span class="example-tag">الإعلام التقليدي (الترويج للرموز)</span>
+                    <h4>بث الأشرطة الوثائقية التاريخية</h4>
+                    <p>دور التلفزيون العمومي في عرض أفلام تاريخية متقنة (مثل فيلم "معركة الجزائر" أو أفلام الشهداء) في المناسبات الوطنية للحفاظ على السردية الرسمية وسط زخم المحتوى الرقمي المتدفق.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Section 5: Internal Front (Chap 7-8)
+             ========================================== -->
+        <section class="institution-section">
+            <h2 class="section-title">5. الجبهة الداخلية والتعبئة العامة (المحاضرات 7 و 8)</h2>
+            <p class="section-desc">أمثلة على تماسك المجتمع الجزائري في مواجهة الأزمات (العسكرية، الصحية، والتهديدات الخارجية).</p>
+            
+            <div class="examples-grid">
+                <div class="example-card border-dark-blue">
+                    <span class="example-tag">التعبئة العسكرية التاريخية</span>
+                    <h4>التفاف الأسرة الجزائرية في ثورة التحرير</h4>
+                    <p>تعتبر التعبئة الشاملة للشعب الجزائري (نساءً وأطفالاً وشيوخاً) إبان ثورة التحرير (1954-1962) نموذجاً عالمياً يُدرس في كيفية صمود الجبهة الداخلية أمام الإبادة.</p>
+                </div>
+                
+                <div class="example-card border-dark-blue">
+                    <span class="example-tag">التعبئة الصحية والانضباط</span>
+                    <h4>إدارة أزمة جائحة كورونا (كوفيد-19)</h4>
+                    <p>تضافر جهود الطواقم الطبية المدنية والعسكرية، وتطوع طلبة الطب لتصنيع المعقمات، واستجابة المجتمع لقرارات الحجر الصحي لتقليل الخسائر الوطنية.</p>
+                </div>
+                
+                <div class="example-card border-dark-blue">
+                    <span class="example-tag">تماسك الجبهة عبر رأس المال الاجتماعي</span>
+                    <h4>ظاهرة "قفة رمضان" والتكافل</h4>
+                    <p>مبادرات المجتمع المدني والتجار في تجهيز وإيصال المساعدات للعائلات المتعففة كل شهر رمضان، وهو مؤشر قوي على "البعد الاجتماعي-الشبكي" لتماسك الجبهة الداخلية.</p>
+                </div>
+                
+                <div class="example-card border-dark-blue">
+                    <span class="example-tag">التهديد المعزز للتماسك</span>
+                    <h4>التصدي للتدخلات الخارجية</h4>
+                    <p>الرفض الشعبي القطعي والموحد لأي قرارات أو لوائح تصدر من برلمانات أجنبية تتدخل في الشأن الداخلي الجزائري، مما يؤكد نظرية أن "التهديد الخارجي يزيد التماسك الداخلي".</p>
+                </div>
+                
+                <div class="example-card border-dark-blue">
+                    <span class="example-tag">الشرعية الأخلاقية وسردية التعبئة</span>
+                    <h4>استرجاع جماجم المقاومين</h4>
+                    <p>التنظيم الشعبي والرسمي المهيب لاستقبال رفات وجماجم قادة المقاومة الشعبية؛ حيث شكلت السردية الوطنية الصادقة لحظة إجماع قيمي وشحنة لتعزيز الروح المعنوية للأمة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Section 6: National Alienation (Chap 9)
+             ========================================== -->
+        <section class="institution-section">
+            <h2 class="section-title">6. الاغتراب الوطني وضعف التماسك (المحاضرة 9)</h2>
+            <p class="section-desc">مظاهر وتداعيات الشعور بالنفور وتراجع الثقة، مُستخدمةً ألواناً داكنة (الأزرق المائل للأخضر) لاستبعاد اللون الأحمر المحظور.</p>
+            
+            <div class="examples-grid">
+                <div class="example-card border-dark-teal">
+                    <span class="example-tag">الاغتراب المكاني (والعاطفي)</span>
+                    <h4>ظاهرة الهجرة غير الشرعية (الحرقة)</h4>
+                    <p>ركوب فئة من الشباب لقوارب الموت (الحرقة) نتيجة الإحباط المتراكم والشعور بعدم الانتماء أو العجز عن تحقيق تطلعاتهم محلياً، وهو أخطر مؤشرات تفكك النسيج المجتمعي.</p>
+                </div>
+                
+                <div class="example-card border-dark-teal">
+                    <span class="example-tag">تداعيات اقتصادية (فقدان رأس المال)</span>
+                    <h4>هجرة الكفاءات (نزيف الأدمغة)</h4>
+                    <p>الهجرة الممنهجة لخريجي المدارس العليا والأطباء الجزائريين للعمل في أوروبا نتيجة غياب بيئة محفزة للبحث العلمي والاستقرار، مما يضعف آفاق التنمية الوطنية.</p>
+                </div>
+                
+                <div class="example-card border-dark-teal">
+                    <span class="example-tag">الاغتراب السلوكي (العزوف السياسي)</span>
+                    <h4>سياسة الكراسي الشاغرة (Attentisme)</h4>
+                    <p>تسجيل مستويات متدنية من المشاركة في بعض المواعيد الانتخابية المحلية بسبب ضعف الثقة في وعود الأحزاب السياسية، مما يؤدي إلى الانسحاب السلبي من الشأن العام.</p>
+                </div>
+                
+                <div class="example-card border-dark-teal">
+                    <span class="example-tag">الاغتراب الاقتصادي السلوكي</span>
+                    <h4>توسع اقتصاد الظل والتهرب الضريبي</h4>
+                    <p>نمو السوق التجاري الموازي ورفض دمج الأموال في البنوك الرسمية كشكل من أشكال التمرد على "العقد الاجتماعي" وغياب الشعور بالعدالة الاقتصادية المشتركة.</p>
+                </div>
+                
+                <div class="example-card border-dark-teal">
+                    <span class="example-tag">الاغتراب المعرفي</span>
+                    <h4>عقدة نقص الثقة في الإنتاج المحلي</h4>
+                    <p>الاعتقاد الذهني الراسخ لدى البعض بأن الإدارة، الجامعة، أو حتى المنتج الصناعي الجزائري هو حتماً فاشل ومتخلف مقارنة بالأجنبي، مما يعيق دعم أي مبادرة وطنية للإصلاح.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

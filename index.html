@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المراجعة الأكاديمية: الوطنية والمواطنة | القاموس الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           Strict Color Palette (Green, Teal, Blue, White) - NO RED OR ORANGE
+           ========================================================================== */
+        :root {
+            --color-white: #ffffff;
+            --color-bg-light: #f4f9f9;
+            
+            --color-primary-green: #27ae60;
+            --color-dark-green: #1e8449;
+            --color-light-green: #e8f8f5;
+            
+            --color-primary-teal: #16a085;
+            --color-dark-teal: #117a65;
+            --color-light-teal: #d1f2eb;
+            
+            --color-primary-blue: #2980b9;
+            --color-dark-blue: #2c3e50;
+            --color-light-blue: #ebf5fb;
+
+            --text-main: #2c3e50;
+            --text-muted: #5d6d7e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--color-dark-blue);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+
+        .logo span {
+            color: var(--color-primary-green);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--color-white);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--color-primary-teal);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- Hero & Search Section --- */
+        .hero-section {
+            text-align: center;
+            background-color: var(--color-white);
+            padding: 40px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-top: 5px solid var(--color-primary-teal);
+        }
+
+        .hero-section h1 {
+            color: var(--color-dark-blue);
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .hero-section p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid var(--color-light-teal);
+            border-radius: 30px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--color-primary-teal);
+            box-shadow: 0 0 10px rgba(22, 160, 133, 0.2);
+        }
+
+        /* --- Concepts Categories --- */
+        .category-section {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            color: var(--color-dark-blue);
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--color-primary-blue);
+            display: inline-block;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- Concept Cards --- */
+        .concept-card {
+            background: var(--color-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--color-light-blue);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: var(--color-primary-teal);
+        }
+
+        .concept-header {
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 4px solid var(--color-primary-green);
+        }
+
+        .concept-body {
+            padding: 20px;
+            color: var(--text-main);
+            font-size: 15px;
+            flex-grow: 1;
+        }
+
+        .concept-tag {
+            display: inline-block;
+            background-color: var(--color-light-teal);
+            color: var(--color-dark-teal);
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 18px;
+            font-weight: 600;
+            display: none;
+            background: var(--color-white);
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">الوطنية <span>والمواطنة</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">القاموس والمفاهيم</a></li>
+                    <li><a href="theories.html">المدارس النظرية</a></li>
+                    <li><a href="socialization.html">أمثلة واقعية</a></li>
+                    <li><a href="simulator.html">المحاكي التفاعلي</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero-section">
+            <h1>القاموس الأكاديمي الشامل</h1>
+            <p>يحتوي هذا المرجع على كافة التعريفات، النظريات، والمصطلحات الدقيقة المُستخرجة من جميع فصول مقياس "الوطنية والمواطنة". استخدم شريط البحث للوصول السريع للمعلومة.</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مصطلح، نظرية، أو سياق (مثال: الكونية، المنهج الخفي...)">
+            </div>
+        </section>
+
+        <div id="noResults" class="no-results">
+            لم يتم العثور على مصطلحات تطابق بحثك. جرب كلمات مفتاحية أخرى.
+        </div>
+
+        <div id="contentContainer">
+
+            <!-- ==========================================
+                 المحور الأول: المفاهيم المؤسسة
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">1. المفاهيم الفلسفية والمؤسسة (المحاضرة 1)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">الوطنية (Patriotism)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">مفهوم أساسي</span>
+                            <p>مجموعة من المواقف والسلوكيات التي تعبر عن التعلق والانتماء العاطفي للوطن (ككيان جغرافي وثقافي)، وتتجلى في الاستعداد للدفاع عنه وتفضيل مصالحه.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المواطنة (Citizenship)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">مفهوم أساسي</span>
+                            <p>علاقة قانونية وسياسية بين الفرد والدولة، تمنح الفرد حقوقاً مدنية، سياسية، واجتماعية، مقابل واجبات والتزامات دستورية.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">القومية (Nationalism)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">أيديولوجيا</span>
+                            <p>أيديولوجيا سياسية تهدف إلى تحقيق السيادة لمجموعة تمتلك خصائص عرقية أو ثقافية محددة. وتختلف عن الوطنية التي تركز أكثر على الانتماء العاطفي.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">الكونية (Cosmopolitanism)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">تحدي معاصر</span>
+                            <p>النظرة التي تؤكد انتماء الفرد للإنسانية جمعاء قبل انتمائه لدولة أو أمة معينة. في عصر العولمة، أصبحت تمثل تحدياً يستوجب التوفيق بين الانتماء الوطني والانفتاح الإنساني.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">أبعاد الروح الوطنية</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">منهجية تحليلية</span>
+                            <p>تتكون من 4 أبعاد لقياس الروح الوطنية: <strong>المعرفي</strong> (معرفة التاريخ)، <strong>الوجداني</strong> (المشاعر والرموز)، <strong>التقييمي</strong> (الثقة في المؤسسات)، و<strong>السلوكي</strong> (المشاركة والدفاع).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 المحور الثاني: نماذج المواطنة
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">2. نظريات التربية وسياقات "المواطن الصالح" (المحاضرة 2)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">النموذج الليبرالي</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">مدرسة فكرية</span>
+                            <p>يستند لفلسفة جون لوك. يركز على إعداد الفرد لممارسة حقوقه المدنية والسياسية في إطار دولة القانون، وتعليم التفكير النقدي والحريات.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">النموذج الجمهوري (الجماعاتي)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">مدرسة فكرية</span>
+                            <p>ينتقد فردية الليبرالية. يركز على الفعالية والفضيلة، وتنمية الالتزام بالصالح العام قبل المصالح الخاصة، مؤكداً على الهوية الجماعية كأساس للمواطنة.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المواطن الناقد (Critical Citizen)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">السياق الأسترالي</span>
+                            <p>المواطن الذي يمتلك مهارات تحليلية ناقدة للمؤسسات، مع الالتزام بتطويرها من الداخل، ويحترم التفكير المستقل والاختلاف.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المواطن المتناغم (Harmonious Citizen)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">السياق الصيني</span>
+                            <p>المواطن الذي يدمج بين القيم الثقافية التقليدية والولاء الوطني الحديث، ويتميز باحترام السلطة، التضامن الأسري، والانضباط الاجتماعي.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">النموذج التوفيقي (Syncretic Model)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">السياق الجزائري/العربي</span>
+                            <p>نموذج يجمع بين البعد القيمي (الإسلامي)، والانتماء القومي (العربي والأمازيغي)، والبعد المعاصر (حقوق الإنسان والمواطنة المتساوية).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 المحور الثالث: مؤسسات التنشئة
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">3. آليات التنشئة الاجتماعية وبناء الهوية (المحاضرات 3، 4، 5)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">التنشئة الصريحة (الأسرة)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">آلية تربوية</span>
+                            <p>العمليات المقصودة والواعية من قبل الوالدين لتنمية القيم، مثل: تعليم النشيد الوطني، سرد قصص الأبطال، والاحتفال بالمناسبات.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">التنشئة الضمنية (الكامنة)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">آلية تربوية</span>
+                            <p>العمليات غير المباشرة عبر النمذجة والقدوة، مثل: مواقف الوالدين من السلطة، اللغة المستخدمة لمناقشة القضايا، ونمط السلطة داخل الأسرة (سلطوي/ديمقراطي).</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المنهج الصريح (Formal Curriculum)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">البيئة المدرسية</span>
+                            <p>المواد الرسمية مثل التاريخ والتربية الوطنية التي تعكس الخطاب الرسمي للدولة وتكشف عن أولوياتها في بناء الهوية.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المنهج الخفي (Hidden Curriculum)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">البيئة المدرسية</span>
+                            <p>مجموعة القيم والاتجاهات التي تُنقل للطلاب بطرق غير مباشرة عبر: تنظيم الفضاء المدرسي، نمط علاقة المعلم بالتلميذ، ونظام المكافآت والعقوبات.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المواطنة الناقدة (الجامعة)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">البيئة الجامعية</span>
+                            <p>مرحلة النضج الأكاديمي التي تهدف لتجاوز الولاء التلقائي إلى تحويل الطالب إلى مفكر ينتج المعرفة وينقد المؤسسات ويساهم في بنائها.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 المحور الرابع: الإعلام والفضاء الرقمي
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">4. الإعلام والصورة الذهنية (المحاضرة 6)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">تفتت الخطاب الوطني</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">تحديات رقمية</span>
+                            <p>تعدد الروايات والسرديات في العصر الرقمي مما يؤدي إلى تشويش الصورة الذهنية للوطن لدى الشباب وسرعة انتشار الشائعات.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">غرف الصدى (Echo Chambers)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">ظاهرة رقمية</span>
+                            <p>بيئة رقمية يقتصر فيها تعرض الفرد لمحتوى يتطابق فقط مع قناعاته السابقة، مما يعزز الاستقطاب الأيديولوجي والسياسي.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">الكفاءة الإعلامية الرقمية (Digital Media Literacy)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">حلول استراتيجية</span>
+                            <p>تدريب المواطنين على مهارات التحقق من المعلومات الرقمية، مكافحة الأخبار الكاذبة، وفهم آليات التضليل الممنهج.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 المحور الخامس: الجبهة الداخلية والتعبئة
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">5. الجبهة الداخلية وإدارة الأزمات (المحاضرات 7، 8)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">الجبهة الداخلية (Home Front)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">مفهوم استراتيجي</span>
+                            <p>ظهر خلال الحربين العالميتين كدعم مدني للجهود العسكرية. تطور معناه الموسع ليشمل: تماسك المجتمع وقدرته على الصمود في مواجهة أي أزمة (حرب، جائحة، كارثة).</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">أبعاد تماسك الجبهة الداخلية</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">مؤشرات القياس</span>
+                            <p>تتضمن 4 أبعاد: <strong>النفسي-الوجداني</strong> (الثقة في المستقبل)، <strong>الثقافي-القيمي</strong> (الإجماع الوطني)، <strong>التنظيمي-المؤسساتي</strong> (فعالية الدولة)، و<strong>الاجتماعي-الشبكي</strong> (رأس المال الاجتماعي).</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">التعبئة العامة (General Mobilization)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">آلية حكومية وشعبية</span>
+                            <p>العملية المنظمة لتجميع وتوجيه جميع الموارد البشرية والمادية للمجتمع نحو هدف وطني موحد، تحت إطار قيادي مؤسسي، وتتخذ أشكالاً (عسكرية، صحية، معلوماتية).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 المحور السادس: الاغتراب الوطني
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">6. مخاطر ضعف الروح الوطنية والاغتراب (المحاضرة 9)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">الاغتراب الوطني</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">ظاهرة سلبية</span>
+                            <p>الشعور بعدم الانتماء للوطن والنفور من رموزه ومؤسساته. ينتج عن تجارب شخصية سلبية، إحباط التطلعات، أو الخطاب الإعلامي السلبي الممنهج.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">أشكال الاغتراب (الأربعة)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">تصنيف أكاديمي</span>
+                            <p><strong>عاطفي:</strong> كره الوطن. <strong>معرفي:</strong> الاعتقاد بتخلفه. <strong>سلوكي:</strong> العزوف عن الانتخابات والتهرب الضريبي. <strong>مكاني:</strong> الرغبة الدائمة في الهجرة.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">سياسة الكراسي (Attentisme)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">السلبية السياسية</span>
+                            <p>ظاهرة انتشار السلبية والعزوف السياسي، حيث ينخفض مستوى المشاركة في الشأن العام وتغيب الثقة في الأحزاب والمؤسسات.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">هجرة الكفاءات (Brain Drain)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">تداعيات اقتصادية</span>
+                            <p>فقدان رأس المال البشري النخبوي نتيجة للاغتراب المكاني وغياب البيئة الحاضنة للاستقرار، مما يضعف الاقتصاد الوطني.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 المحور السابع: المقاربات الجامعية
+                 ========================================== -->
+            <section class="category-section">
+                <h2 class="category-title">7. استراتيجيات التدريس والبعد العالمي (المحاضرات 10، 11)</h2>
+                <div class="concept-grid">
+                    
+                    <div class="concept-card">
+                        <div class="concept-header">البعد المحلي-العالمي (Glocal)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">رؤية معاصرة</span>
+                            <p>فهم القضايا المحلية من خلال عدسة عالمية والعكس صحيح (مثل تأثير التغير المناخي وحقوق الإنسان على الواقع المحلي).</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">مشاريع مجتمعية (Service Learning)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">استراتيجية تدريس</span>
+                            <p>دمج العمل التطوعي وخدمة قضايا المجتمع المحلي ضمن متطلبات المادة الأكاديمية لخلق ارتباط عملي بين الطالب ووطنه.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-header">المحاكاة (Simulations)</div>
+                        <div class="concept-body">
+                            <span class="concept-tag">استراتيجية تدريس</span>
+                            <p>نماذج محاكاة عملية لصناعة القرار الوطني، توضع كآلية تدريس مبتكرة لتدريب الطلاب على مواجهة الأزمات وتحمل المسؤولية.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div> <!-- End Content Container -->
+    </main>
+
+    <!-- ==========================================================================
+         JavaScript (Search Functionality)
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const conceptCards = document.querySelectorAll('.concept-card');
+            const categorySections = document.querySelectorAll('.category-section');
+            const noResultsMsg = document.getElementById('noResults');
+
+            searchInput.addEventListener('keyup', function() {
+                const query = this.value.toLowerCase().trim();
+                let anyCardVisibleOverall = false;
+
+                // Loop through all sections
+                categorySections.forEach(section => {
+                    const cardsInSection = section.querySelectorAll('.concept-card');
+                    let anyCardVisibleInSection = false;
+
+                    // Loop through cards in current section
+                    cardsInSection.forEach(card => {
+                        const cardText = card.textContent.toLowerCase();
+                        
+                        if (cardText.includes(query)) {
+                            card.style.display = 'flex';
+                            anyCardVisibleInSection = true;
+                            anyCardVisibleOverall = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    // Hide the entire section if no cards match inside it
+                    if (anyCardVisibleInSection) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                // Show "No Results" message if nothing matches
+                if (anyCardVisibleOverall) {
+                    noResultsMsg.style.display = 'none';
+                } else {
+                    noResultsMsg.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

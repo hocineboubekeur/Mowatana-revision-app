@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوطنية والمواطنة | النظريات ومؤسسات التنشئة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           Strict Color Palette (Green, Teal, Blue, White) - NO RED OR ORANGE
+           ========================================================================== */
+        :root {
+            --color-white: #ffffff;
+            --color-bg-light: #f4f9f9;
+            
+            --color-primary-green: #27ae60;
+            --color-dark-green: #1e8449;
+            --color-light-green: #e8f8f5;
+            
+            --color-primary-teal: #16a085;
+            --color-dark-teal: #117a65;
+            --color-light-teal: #d1f2eb;
+            
+            --color-primary-blue: #2980b9;
+            --color-dark-blue: #2c3e50;
+            --color-light-blue: #ebf5fb;
+
+            --text-main: #2c3e50;
+            --text-muted: #5d6d7e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--color-dark-blue);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+
+        .logo span {
+            color: var(--color-primary-green);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--color-white);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--color-primary-teal);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            background-color: var(--color-white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--color-primary-blue);
+        }
+        
+        .page-header h1 {
+            color: var(--color-dark-blue);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Theory Sections --- */
+        .theory-section {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-right: 6px solid var(--color-primary-teal);
+        }
+
+        .theory-section.alt-border {
+            border-right: none;
+            border-left: 6px solid var(--color-primary-blue);
+        }
+
+        .section-title {
+            color: var(--color-dark-blue);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 26px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-light-teal);
+        }
+
+        /* --- Grids & Cards --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background-color: var(--color-bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--color-light-blue);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.1);
+        }
+
+        .info-box h3 {
+            color: var(--color-primary-teal);
+            margin-bottom: 15px;
+            font-size: 19px;
+            border-bottom: 1px dashed var(--color-light-teal);
+            padding-bottom: 10px;
+        }
+
+        .info-box.dark-header h3 {
+            color: var(--color-dark-blue);
+            border-bottom-color: var(--color-light-blue);
+        }
+
+        .info-box ul {
+            padding-right: 20px;
+            list-style-type: square;
+        }
+        
+        .info-box ul li {
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .info-box ul li strong {
+            color: var(--color-dark-blue);
+        }
+
+        /* --- Tables --- */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: var(--color-white);
+        }
+
+        .styled-table th, .styled-table td {
+            border: 1px solid var(--color-light-blue);
+            padding: 15px;
+            text-align: right;
+        }
+
+        .styled-table th {
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+        }
+
+        .styled-table tr:nth-child(even) {
+            background-color: var(--color-bg-light);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: var(--color-light-teal);
+            color: var(--color-dark-teal);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">الوطنية <span>والمواطنة</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">القاموس والمفاهيم</a></li>
+                    <li><a href="theories.html" class="active">المدارس النظرية</a></li>
+                    <li><a href="socialization.html">أمثلة واقعية</a></li>
+                    <li><a href="simulator.html">المحاكي التفاعلي</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="page-header">
+            <h1>النظريات والتحليلات الأكاديمية ومؤسسات التنشئة</h1>
+            <p>تحليل معمق للجذور الفلسفية، ديناميكيات التنشئة في الأسرة والمدرسة والجامعة، ومعايير تعبئة الجبهة الداخلية لمواجهة الاغتراب.</p>
+        </div>
+
+        <!-- ==========================================
+             المحور الأول: الجذور الفلسفية والنظريات
+             ========================================== -->
+        <section class="theory-section">
+            <h2 class="section-title">1. الجذور الفلسفية والتطور النظري (المحاضرات 1 و 2)</h2>
+            <div class="grid-3">
+                <div class="info-box">
+                    <h3>الفلسفة اليونانية القديمة</h3>
+                    <p>برز مفهوم <strong>"البوليس" (المدينة-الدولة)</strong> عند أفلاطون وأرسطو، حيث ارتبط مفهوم "المواطن الفاضل" بمدى تكريس حياته لخدمة مدينته والمشاركة في شؤونها العامة.</p>
+                </div>
+                <div class="info-box">
+                    <h3>الفلسفة الإسلامية</h3>
+                    <p>تبلورت المفاهيم ضمن إطار العلاقة بين الدين والدولة، حيث عَرّف <strong>ابن خلدون</strong> "العصبية" كشكل من أشكال التماسك الاجتماعي القائم على الانتماء المشترك والمصير الواحد.</p>
+                </div>
+                <div class="info-box">
+                    <h3>الفلسفة السياسية الحديثة</h3>
+                    <p>حاول <strong>جان جاك روسو</strong> التوفيق بين حب الوطن والانتماء الإنساني. وعَرّف <strong>إرنست رينان (1882)</strong> الأمة بأنها <em>"استفتاء يومي" (Plebiscite de tous les jours)</em> أي إرادة جماعية متجددة في العيش المشترك.</p>
+                </div>
+            </div>
+            
+            <div class="grid-2" style="margin-top: 25px;">
+                <div class="info-box dark-header">
+                    <h3>تحليل عناصر المواطنة عند T.H. Marshall (1950)</h3>
+                    <p>المواطنة تتكون من 3 عناصر متراكمة تاريخياً:</p>
+                    <ul>
+                        <li><strong>العنصر المدني:</strong> الحقوق الأساسية (حرية التعبير، الحق في الملكية، والعدالة).</li>
+                        <li><strong>العنصر السياسي:</strong> الحق في المشاركة في ممارسة السلطة (الانتخاب والترشح).</li>
+                        <li><strong>العنصر الاجتماعي:</strong> الحق في مستوى معيشي لائق وخدمات اجتماعية توفرها الدولة.</li>
+                    </ul>
+                </div>
+                <div class="info-box dark-header">
+                    <h3>مقارنة: المدارس النظرية في التربية على المواطنة</h3>
+                    <ul>
+                        <li><strong>المدرسة الأولى (النموذج الليبرالي):</strong> يستند لفلسفة (جون لوك وجون ستيوارت ميل). يركز على الحقوق الفردية، دولة القانون، والتسامح مع الاختلاف (مثال: التربية المدنية في أمريكا وبريطانيا).</li>
+                        <li><strong>المدرسة الثانية (النموذج الجمهوري/المجتمعي):</strong> يستند لفلسفة (روسو وتوكفيل). ينتقد الفردية المفرطة ويركز على الالتزام بالصالح العام والعمل التطوعي (مثال: برامج خدمة المجتمع الإلزامية في فرنسا).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             المحور الثاني: مؤسسات التنشئة الاجتماعية
+             ========================================== -->
+        <section class="theory-section alt-border">
+            <h2 class="section-title">2. مؤسسات التنشئة الاجتماعية وبناء الصورة الذهنية (المحاضرات 3، 4، 5، و 6)</h2>
+            
+            <div class="grid-2">
+                <!-- الأسرة -->
+                <div class="info-box">
+                    <span class="tag">الفضاء الأول: الأسرة</span>
+                    <h3>آليات التنشئة الأسرية في الأدبيات</h3>
+                    <p>تلعب الأسرة دوراً حاسماً عبر مستويين ومجموعة آليات:</p>
+                    <ul>
+                        <li><strong>السرد القصصي:</strong> بناء قناعات عاطفية عبر قصص البطولة والشهداء.</li>
+                        <li><strong>الطقوس الأسرية:</strong> ترسيخ الانتماء بالتجربة الجماعية (الاحتفال بالأعياد الوطنية).</li>
+                        <li><strong>الرحلات العائلية:</strong> ربط المعرفة المجردة بالتجربة الحسية (زيارة المتاحف).</li>
+                        <li><strong>التنشئة الهيكلية:</strong> نمط العلاقة الأبوية (سلطوية أم ديمقراطية) ينعكس مباشرة على تصورات الطفل عن السلطة السياسية.</li>
+                    </ul>
+                </div>
+
+                <!-- المدرسة -->
+                <div class="info-box">
+                    <span class="tag">الجهاز المنظم: المدرسة</span>
+                    <h3>لماذا المدرسة هي الأكثر فعالية؟ ومكوناتها</h3>
+                    <p>تعتبر المدرسة الأقوى للأسباب التالية: <strong>الشمولية</strong> (تصل للجميع)، <strong>الاستمرارية</strong> (12-16 سنة)، <strong>المنهجية</strong>، و<strong>المشروعية الرسمية</strong>. وتعمل عبر:</p>
+                    <ul>
+                        <li><strong>المنهج الصريح:</strong> الرواية الرسمية للتاريخ والتربية الوطنية.</li>
+                        <li><strong>المنهج الخفي:</strong> تنظيم الفضاء المدرسي، علاقة المعلم بالتلميذ، ونظام العقوبات.</li>
+                        <li><strong>الأنشطة اللاصفية (Extracurricular):</strong> المسابقات الثقافية، الاحتفالات، والزيارات الميدانية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- الجامعة -->
+            <div class="info-box" style="margin-top: 25px;">
+                <span class="tag">الفضاء المتقدم: الجامعة</span>
+                <h3>نموذج الجامعة الفاعلة والمواطنة الناقدة</h3>
+                <table class="styled-table" style="margin-bottom: 20px;">
+                    <thead>
+                        <tr>
+                            <th>المتغير</th>
+                            <th>في المدرسة (الطفولة والمراهقة)</th>
+                            <th>في الجامعة (الرشد المبكر)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>نمط التفكير وعلاقة الطالب بالمعرفة</strong></td>
+                            <td>تقبلي، استيعابي، ومتلقي للمعلومة</td>
+                            <td>ناقد، تحليلي، منتج وباحث</td>
+                        </tr>
+                        <tr>
+                            <td><strong>هدف التنشئة</strong></td>
+                            <td>نقل القيم وزرع الولاء التلقائي</td>
+                            <td>تنقيح القيم وتطوير (المواطنة الناقدة)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>استراتيجيات تعزيز المواطنة الجامعية (نموذج الجامعة الفاعلة):</strong></p>
+                <ul>
+                    <li><strong>التدريس من أجل المواطنة:</strong> دمج البعد الوطني (توطين المعرفة) في مختلف التخصصات العالمية.</li>
+                    <li><strong>البحث من أجل المواطنة:</strong> توجيه البحوث الأكاديمية لخدمة قضايا المجتمع المحلي.</li>
+                    <li><strong>خدمة المجتمع والحياة الجامعية:</strong> إدماج برامج تطوعية، النوادي الطلابية، الانتخابات الطلابية كتدريب ديمقراطي.</li>
+                    <li><strong>دور الأستاذ:</strong> ليس مجرد ناقل للمعرفة، بل نموذج "للمثقف الناقد البناء"، يحفز الطلبة على البناء بدل التذمر السلبي.</li>
+                </ul>
+            </div>
+
+            <!-- الإعلام -->
+            <div class="grid-2" style="margin-top: 25px;">
+                <div class="info-box dark-header">
+                    <h3>الإعلام التقليدي كصانع للصورة الذهنية</h3>
+                    <p>لعب الإعلام الكلاسيكي (التلفزيون، الإذاعة، الصحافة) دوراً محورياً من خلال:</p>
+                    <ul>
+                        <li><strong>الترويج للرموز الوطنية:</strong> بث النشيد الوطني وصور العلم.</li>
+                        <li><strong>إنتاج المحتوى الوطني:</strong> المسلسلات والأفلام ذات الطابع الوطني.</li>
+                        <li><strong>التغطية في الأزمات:</strong> أداة رئيسية للتعبئة وتعزيز الجبهة الداخلية أثناء الحروب.</li>
+                    </ul>
+                </div>
+                <div class="info-box dark-header">
+                    <h3>تحديات الفضاء الرقمي والإعلام الجديد</h3>
+                    <p>رغم فرصه في تسهيل المبادرات الشبابية، يفرض الإعلام الرقمي تحديات خطيرة:</p>
+                    <ul>
+                        <li><strong>تعدد الروايات:</strong> يؤدي إلى تفتت الخطاب الوطني ومنافسته للرواية الرسمية.</li>
+                        <li><strong>غرف الصدى (Echo Chambers):</strong> تعرض الفرد لمحتوى يتطابق مع قناعاته فقط، مما يعزز الاستقطاب الأيديولوجي.</li>
+                        <li><strong>حملات التضليل الممنهجة:</strong> الأخبار الكاذبة والمحتوى الممول بهدف اختراق الجبهة الداخلية.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             المحور الثالث: الجبهة الداخلية والتعبئة
+             ========================================== -->
+        <section class="theory-section">
+            <h2 class="section-title">3. ديناميكيات الجبهة الداخلية، التعبئة، ومخاطر الاغتراب (المحاضرات 7، 8، و 9)</h2>
+            
+            <div class="grid-2">
+                <!-- الجبهة الداخلية -->
+                <div class="info-box">
+                    <h3>العوامل المؤثرة في تماسك الجبهة الداخلية</h3>
+                    <p><strong>العوامل المعززة للتصلب الوطني:</strong></p>
+                    <ul>
+                        <li>وجود تهديد خارجي مشترك (يزيد التماسك وفقاً لنظرية "تهديد الهوية").</li>
+                        <li>العدالة الاجتماعية وتقليل الفوارق الاقتصادية.</li>
+                        <li>قيادة وطنية تتمتع بالمصداقية، وقنوات حوار فاعلة بين الدولة والمجتمع.</li>
+                    </ul>
+                    <p><strong>العوامل المهددة (استبعاد كلي للألوان الحمراء):</strong></p>
+                    <ul>
+                        <li>الانقسامات الحادة (العرقية، المذهبية، الطبقية).</li>
+                        <li>انعدام الثقة في المؤسسات وغياب العدالة الاقتصادية والاجتماعية.</li>
+                        <li>الإعلام المنقسم وخطاب الكراهية والإقصاء.</li>
+                    </ul>
+                </div>
+
+                <!-- الاغتراب وتداعياته -->
+                <div class="info-box">
+                    <h3>تداعيات الاغتراب الوطني (السياسية والاقتصادية)</h3>
+                    <p>الاغتراب هو الشعور بالنفور وتفكك النسيج، وتبرز خطورته في التداعيات التالية:</p>
+                    <ul>
+                        <li><strong>العزوف السياسي وسياسة الكراسي (Attentisme):</strong> انخفاض المشاركة الانتخابية وغياب الثقة في الأحزاب السياسية.</li>
+                        <li><strong>سهولة الاختراق الخارجي:</strong> المجتمعات المفككة أكثر عرضة للحروب النفسية واستغلال الانقسامات لتحقيق أجندات خارجية.</li>
+                        <li><strong>تداعيات الاقتصاد الكلي:</strong> تراجع الاستثمار، هجرة الكفاءات (Brain Drain) وفقدان رأس المال البشري، وبروز اقتصاد الظل والتهرب الضريبي لغياب "العقد الاجتماعي".</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- أشكال التعبئة العامة -->
+            <div class="info-box" style="margin-top: 25px;">
+                <h3>أشكال التعبئة العامة حسب نوع التهديد ومعايير نجاحها</h3>
+                <table class="styled-table" style="margin-bottom: 20px;">
+                    <thead>
+                        <tr>
+                            <th>نوع التهديد</th>
+                            <th>شكل وآليات التعبئة</th>
+                            <th>أمثلة تاريخية واقعية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>عسكري</strong></td>
+                            <td>تجنيد عام، تحويل الاقتصاد لخدمة المجهود الحربي</td>
+                            <td>الحرب العالمية الثانية، الثورة الجزائرية</td>
+                        </tr>
+                        <tr>
+                            <td><strong>صحي</strong></td>
+                            <td>إجراءات الحجر الصحي، تعبئة الطواقم الطبية المدنية والعسكرية</td>
+                            <td>جائحة كورونا (النموذج الصيني)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>اقتصادي</strong></td>
+                            <td>تقنين الاستهلاك، تعبئة الاحتياطات المالية والغذائية</td>
+                            <td>أزمات الطاقة والغذاء العالمية</td>
+                        </tr>
+                        <tr>
+                            <td><strong>معلوماتي</strong></td>
+                            <td>حملات توعية، مكافحة الشائعات والتضليل الإعلامي</td>
+                            <td>الحروب النفسية والسيبرانية (أوكرانيا)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>استخلاص المعايير العالمية للتعبئة الناجحة:</strong></p>
+                <ul>
+                    <li><strong>الشرعية الأخلاقية للهدف:</strong> لا يمكن تعبئة الناس لتحقيق أهداف لا يشعرون بعدالتها.</li>
+                    <li><strong>قيادة موثوقة:</strong> التواصل الصادق والشفاف مع الجمهور أداة أساسية لا غنى عنها.</li>
+                    <li><strong>هيكلة مرنة:</strong> القدرة على توظيف الموارد غير التقليدية (الأسرة، المتطوعين المدنيين).</li>
+                    <li><strong>سردية مقنعة واستمرارية الاتصال:</strong> قصة وطنية توحد وتلهم، فالتعبئة عملية مستمرة وليست حدثاً عابراً.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             المحور الرابع: التصميم البيداغوجي والخلاصات
+             ========================================== -->
+        <section class="theory-section alt-border">
+            <h2 class="section-title">4. الهندسة البيداغوجية للتربية الوطنية والخلاصات (المحاضرات 10 و 11)</h2>
+            
+            <div class="grid-2">
+                <div class="info-box">
+                    <h3>تصميم برامج التربية الوطنية في الجامعة ومخرجاتها</h3>
+                    <p>يعتمد النموذج الجامعي المقترح للمحتوى على 3 نسب دقيقة:</p>
+                    <ul>
+                        <li><strong>30% محتوى معرفي-إعلاماتي:</strong> الحقائق الجغرافية والتاريخية والمؤسساتية.</li>
+                        <li><strong>40% محتوى تحليلي-نقدي:</strong> أدوات ومناهج تحليل قضايا المجتمع.</li>
+                        <li><strong>30% محتوى تطبيقي-سلوكي:</strong> مشاريع تدخلية ومبادرات ميدانية.</li>
+                    </ul>
+                    <p><strong>مخرجات التعلم المستهدفة (ILOs):</strong></p>
+                    <ul>
+                        <li><strong>معرفياً (Knowledge):</strong> تحليل دور المؤسسات واستخلاص معايير التعبئة الناجحة.</li>
+                        <li><strong>مهارياً (Skills):</strong> تحليل وتفكيك الخطاب الإعلامي، وتصميم مبادرات مجتمعية.</li>
+                        <li><strong>وجدانياً (Attitudes & Values):</strong> موازنة حب الوطن بالنقد البناء المسؤول، وتقدير التعددية.</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>استراتيجيات تدريس مبتكرة (تجاوز الطرق القديمة)</h3>
+                    <ul>
+                        <li><strong>حالات دراسية (Case Studies):</strong> تحليل معمق لتجارب وطنية وعالمية في التعبئة (كالجزائر والصين).</li>
+                        <li><strong>محاكاة (Simulations):</strong> نماذج محاكاة عملية لعملية صناعة القرار الوطني أثناء الأزمات.</li>
+                        <li><strong>مشاريع مجتمعية (Service Learning):</strong> دمج العمل التطوعي الميداني في متطلبات المادة الأكاديمية.</li>
+                        <li><strong>مناظرات (Debates):</strong> إثارة قضايا مثيرة للجدل يُدافع عنها الطلاب بموضوعية وعقلانية.</li>
+                        <li><strong>تحليل محتوى إعلامي (Media Analysis):</strong> ورش عمل لتفكيك الخطاب الإعلامي المضلل.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="info-box" style="margin-top: 25px; background-color: var(--color-dark-blue); color: var(--color-white); border: none;">
+                <h3 style="color: var(--color-primary-green); border-bottom-color: var(--color-primary-teal);">خلاصات وتوصيات نهائية من المقرر (المحاضرة 11)</h3>
+                <p>الوطنية بناء ديناميكي؛ ليس تراثاً جامداً، بل تتغير أشكال التعبير عنها بتغير الزمان والمكان، وهي بحاجة إلى تجديد مستمر لاستيعاب متغيرات العصر الرقمنة والعولمة والتعدد الثقافي. </p>
+                <p style="margin-top: 10px;">يعتمد التوازن الحقيقي على <strong>المزاوجة بين العاطفة (الفخر الوطني) والعقل (التحليل العقلاني الناقد)</strong>. فالمواطن الصالح في القرن الحادي والعشرين ليس تابعاً أعمى، ولا ناقداً هداماً، بل ناقداً بناءً. ومن هنا يبرز دور "المدرسة العليا في الرياضيات" كمرجع أكاديمي وتربوي لإخراج جيل جديد من القيادات المواطنة، مع ضرورة <strong>دمج البعدين المحلي والعالمي (Glocal)</strong> لفهم القضايا المحلية عبر عدسة عالمية (مثل التغير المناخي والأمن الصحي).</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
